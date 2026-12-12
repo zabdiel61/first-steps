@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react';
+
 const firstName = 'Zabdiel';
 const lastName = 'A';
 
@@ -10,6 +12,13 @@ const address = {
   country: 'Mexico',
 };
 
+const myStyles: CSSProperties = {
+  backgroundColor: 'red',
+  borderRadius: 10,
+  padding: 10,
+  marginTop: 30,
+};
+
 export const MyAwesomeApp = () => {
   return (
     <>
@@ -20,7 +29,7 @@ export const MyAwesomeApp = () => {
 
       <h1>{isActive ? 'Activo' : 'Inactivo'}</h1>
 
-      <p>{JSON.stringify(address)}</p>
+      <p style={myStyles}>{JSON.stringify(address)}</p>
     </>
   );
 };
