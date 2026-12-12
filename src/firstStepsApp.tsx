@@ -4,9 +4,9 @@ export function FirstStepsApp() {
     <>
       <h1>Carrito de compras</h1>
 
-      <ItemCounter />
-      <ItemCounter />
-      <ItemCounter />
+      <ItemCounter name="Nintendo" quantity={0} />
+      <ItemCounter name="Producto 2" quantity={1} />
+      <ItemCounter name="Producto 3" quantity={2} />
     </>
   );
 }
