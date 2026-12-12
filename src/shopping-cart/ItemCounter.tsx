@@ -4,6 +4,10 @@ interface Props {
 }
 
 export const ItemCounter = ({ name, quantity }: Props) => {
+  const handleCick = () => {
+    console.log(`Click ${name}`);
+  };
+
   return (
     <section
       style={{
@@ -20,7 +24,14 @@ export const ItemCounter = ({ name, quantity }: Props) => {
       >
         {name}
       </span>
-      <button>+1</button>
+      <button
+        // onMouseEnter={() => {
+        //   console.log(`Mouse enter ${name}`);
+        // }}
+        onClick={handleCick}
+      >
+        +1
+      </button>
       <span>{quantity}</span>
       <button>-1</button>
     </section>
