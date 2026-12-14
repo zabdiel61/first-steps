@@ -1,12 +1,25 @@
+import { useState } from 'react';
+
 interface Props {
   name: string;
   quantity?: number;
 }
 
-export const ItemCounter = ({ name, quantity }: Props) => {
-  const handleCick = () => {
-    console.log(`Click ${name}`);
+export const ItemCounter = ({ name, quantity = 1 }: Props) => {
+  const [count, setCount] = useState(quantity);
+
+  const handleAdd = () => {
+    setCount(count + 1);
   };
+
+  const handleSubtract = () => {
+    if (count === 0) return;
+    setCount(count - 1);
+  };
+
+  // const handleCick = () => {
+  //   console.log(`Click ${name}`);
+  // };
 
   return (
     <section
@@ -28,12 +41,12 @@ export const ItemCounter = ({ name, quantity }: Props) => {
         // onMouseEnter={() => {
         //   console.log(`Mouse enter ${name}`);
         // }}
-        onClick={handleCick}
+        onClick={handleAdd}
       >
         +1
       </button>
-      <span>{quantity}</span>
-      <button>-1</button>
+      <span>{count}</span>
+      <button onClick={handleSubtract}>-1</button>
     </section>
   );
 };
